@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://cu8lg0up2v2k1"]
+
+[ext_resource type="Script" uid="uid://ckfitk4yrdovr" path="res://Player.gd" id="1_kpjcp"]
+[ext_resource type="PackedScene" uid="uid://drchlylqhres6" path="res://Bean.glb" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://b2lgpy1g56edg" path="res://HealthManager.cs" id="3_kne1u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e80uo"]
+size = Vector3(0.001, 2.048462, 4.4848022)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kpjcp"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_kne1u"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_kpjcp")
+
+[node name="Bean" parent="." instance=ExtResource("1_xhfnw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07761693, 0, -0.15600705)
+
+[node name="Skeleton3D" parent="Bean/Armature" index="0"]
+bones/1/rotation = Quaternion(0.7862129, -5.755445e-09, 0.5281103, -0.32088757)
+
+[node name="Hand" parent="Bean/Armature/Skeleton3D" index="0"]
+transform = Transform3D(0.45870444, 0.38182917, 0.80236965, -0.3495758, -0.7526165, 0.5580009, 0.81693774, -0.53644633, -0.21175027, -0.14426179, 2.6746228, 0.1132564)
+
+[node name="Hitbox" type="Area3D" parent="Bean/Armature/Skeleton3D/Hand/Cylinder" index="0"]
+transform = Transform3D(0.9999999, -4.0146196e-07, 1.25456845e-08, -3.6704084e-09, 0.9999998, -4.588001e-10, -2.842171e-14, -9.454279e-07, 0.9999999, 0, -2.3841858e-07, -5.722046e-06)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bean/Armature/Skeleton3D/Hand/Cylinder/Hitbox"]
+transform = Transform3D(1, -2.0454383e-22, -3.1763736e-22, -4.7506764e-16, 1, 1.7763568e-15, 0, -1.364242e-12, 0.9999998, -0.4994998, -0.91864073, 1.7424126)
+shape = SubResource("BoxShape3D_e80uo")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0841517, 0)
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07761693, 0, -0.15600705)
+shape = SubResource("CapsuleShape3D_kpjcp")
+
+[node name="HealthManager" type="Node" parent="."]
+script = ExtResource("3_kne1u")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_kne1u")
+
+[connection signal="body_entered" from="Bean/Armature/Skeleton3D/Hand/Cylinder/Hitbox" to="." method="_on_hitbox_body_entered"]
+
+[editable path="Bean"]

@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnc7cllp51147"]
+
+[ext_resource type="Script" uid="uid://ceytt4u8u385s" path="res://MainMenu.gd" id="1_i26rj"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i26rj")
+
+[node name="JoinButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 531.0
+offset_top = 278.0
+offset_right = 668.0
+offset_bottom = 344.0
+text = "Join Game"
+
+[node name="HostButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 431.0
+offset_right = 664.0
+offset_bottom = 487.0
+text = "Host Game"
+
+[connection signal="pressed" from="JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="HostButton" to="." method="_on_host_button_pressed"]

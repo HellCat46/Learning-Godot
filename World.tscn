@@ -1,0 +1,66 @@
+[gd_scene load_steps=7 format=3 uid="uid://c8ltrwcn8cj7x"]
+
+[ext_resource type="Script" uid="uid://vo6rp30kqfq" path="res://World.gd" id="1_2dftf"]
+[ext_resource type="PackedScene" uid="uid://ml1esxjetllu" path="res://Sandbag.tscn" id="2_bcbcq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3sb7"]
+albedo_color = Color(0.11764706, 0.11764706, 0.18039216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj7yv"]
+albedo_color = Color(0.11764706, 0.11764706, 0.18039216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlwt5"]
+albedo_color = Color(0.7058824, 0.74509805, 0.99607843, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
+albedo_color = Color(0.7058824, 0.74509805, 0.99607843, 1)
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_2dftf")
+
+[node name="Floor" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(50, 0.5, 50)
+
+[node name="Celling" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 47.012787, 0)
+use_collision = true
+size = Vector3(50, 0.5, 50)
+
+[node name="Wall 1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.71799, 23.243185, -1.83115)
+material_override = SubResource("StandardMaterial3D_f3sb7")
+use_collision = true
+size = Vector3(0.5, 50, 50)
+
+[node name="Wall 2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.428333, 23.243185, 1.3346729)
+material_override = SubResource("StandardMaterial3D_fj7yv")
+use_collision = true
+size = Vector3(0.5, 50, 50)
+
+[node name="Wall 3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06613445, 23.243185, 23.444838)
+material_override = SubResource("StandardMaterial3D_tlwt5")
+use_collision = true
+size = Vector3(50, 50, 0.5)
+
+[node name="Wall 4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06613445, 23.243185, -23.025938)
+material_override = SubResource("StandardMaterial3D_aqk2v")
+use_collision = true
+size = Vector3(50, 50, 0.5)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07273865, 7.075457, 0)
+visible = false
+light_energy = 8.753
+shadow_enabled = true
+
+[node name="Sandbag" parent="." instance=ExtResource("2_bcbcq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2162557, 1.25, -9.004969)
+visible = false
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://cu8lg0up2v2k1")
+spawn_path = NodePath("..")
